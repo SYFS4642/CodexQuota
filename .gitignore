@@ -1,0 +1,15 @@
+*.exe
+*.zip
+*.ico
+*.dat
+*.tmp
+*.log
+*.pdb
+display.txt
+position.txt
+backup*/
+build_*/
+resume_v2/
+.vs/
+bin/
+obj/

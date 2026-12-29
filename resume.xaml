@@ -1,0 +1,79 @@
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Codex 任务恢复"
+ Width="516" SizeToContent="Height" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
+ FontFamily="Microsoft YaHei UI" FontSize="13" Foreground="#152638" Background="#F4F7F9" UseLayoutRounding="True">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="White"/><Setter Property="Foreground" Value="#263C50"/>
+   <Setter Property="BorderBrush" Value="#D4DFE6"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Padding" Value="15,7"/><Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border CornerRadius="7" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Padding="{TemplateBinding Padding}">
+      <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value=".82"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter Property="Opacity" Value=".66"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".45"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="small" TargetType="TextBlock"><Setter Property="FontSize" Value="12"/><Setter Property="Foreground" Value="#52697B"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
+  <Style x:Key="heading" TargetType="TextBlock"><Setter Property="FontSize" Value="14"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,0,0,9"/></Style>
+  <Style TargetType="TextBox"><Setter Property="BorderBrush" Value="#BDCBD5"/><Setter Property="Padding" Value="7,5"/><Setter Property="VerticalContentAlignment" Value="Center"/></Style>
+ </Window.Resources>
+ <ScrollViewer VerticalScrollBarVisibility="Auto" Background="#F4F7F9">
+ <StackPanel Margin="22,17,22,18">
+  <DockPanel Margin="1,0,0,15">
+   <Border DockPanel.Dock="Right" Background="#DDF5EF" Padding="11,5" CornerRadius="15" VerticalAlignment="Center">
+    <TextBlock Name="Meters" Foreground="#086C58" FontSize="12" FontWeight="SemiBold"/>
+   </Border>
+   <TextBlock Text="任务恢复" FontSize="22" FontWeight="Bold"/>
+  </DockPanel>
+  <Border Background="White" BorderBrush="#DBE4EA" BorderThickness="1" CornerRadius="12" Padding="18,16">
+   <Grid>
+    <StackPanel Name="Form">
+     <TextBlock Text="选择原会话" Style="{StaticResource heading}"/>
+     <DockPanel>
+      <Button DockPanel.Dock="Right" Name="Reload" Content="刷新" Margin="8,0,0,0" Padding="12,6"/>
+      <ComboBox Name="Sessions" Height="34" Padding="7,4" VerticalContentAlignment="Center" MaxDropDownHeight="310" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+       <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" ToolTip="{Binding}" TextTrimming="CharacterEllipsis" MaxWidth="338" Margin="0,2"/></DataTemplate></ComboBox.ItemTemplate>
+      </ComboBox>
+     </DockPanel>
+     <TextBlock Name="Detail" Style="{StaticResource small}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Margin="0,6,0,0"/>
+     <Border Background="#E5EBF0" Height="1" Margin="0,15"/>
+     <TextBlock Text="什么时候继续" Style="{StaticResource heading}"/>
+     <StackPanel Orientation="Horizontal" Margin="0,2,0,11">
+      <RadioButton Name="AutoMode" Content="额度恢复后" IsChecked="True" GroupName="mode" VerticalContentAlignment="Center"/>
+      <RadioButton Name="TimedMode" Content="指定时间" GroupName="mode" Margin="34,0,0,0" VerticalContentAlignment="Center"/>
+     </StackPanel>
+     <StackPanel Orientation="Horizontal">
+      <DatePicker Name="Day" Language="zh-CN" Width="163" Height="32" VerticalContentAlignment="Center"/>
+      <TextBox Name="Moment" MaxLength="5" Width="77" Margin="8,0,0,0" HorizontalContentAlignment="Center"/>
+      <TextBlock Text="24 小时制" Style="{StaticResource small}" VerticalAlignment="Center" Margin="12,0,0,0"/>
+     </StackPanel>
+     <TextBlock Name="ModeHint" Style="{StaticResource small}" Margin="0,7,0,0"/>
+     <Border Background="#E5EBF0" Height="1" Margin="0,15"/>
+     <TextBlock Text="发给 Codex 的指令" Style="{StaticResource heading}"/>
+     <TextBox Name="Command" Height="85" TextWrapping="Wrap" AcceptsReturn="True" MaxLength="8000" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top"
+       Text="请从上次中断的位置继续原任务。先核对已完成的工作，避免重复操作。如果任务已经完成，请只说明结果。"/>
+    </StackPanel>
+    <StackPanel Name="Receipt" Visibility="Collapsed">
+     <TextBlock Name="Info" FontSize="14" TextWrapping="Wrap" LineHeight="23" FontWeight="SemiBold"/>
+     <Border CornerRadius="7" Background="#EDF5F7" Padding="12" Margin="0,15">
+      <TextBlock Name="State" TextWrapping="Wrap" LineHeight="21" Foreground="#174B58"/>
+     </Border>
+     <TextBlock Text="预约指令" Style="{StaticResource heading}"/>
+     <TextBox Name="Body" TextWrapping="Wrap" IsReadOnly="True" Height="94" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto"/>
+    </StackPanel>
+   </Grid>
+  </Border>
+  <TextBlock Text="请保持小窗运行。预约后若会话有新一轮消息，将暂停发送。" Style="{StaticResource small}" Margin="1,11,0,0"/>
+  <TextBlock Name="Hint" TextWrapping="Wrap" Foreground="#B53D2A" FontSize="12" Margin="1,3,0,0"/>
+  <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+   <Button Name="Back" Content="取消" Margin="0,0,10,0" MinWidth="75"/>
+   <Button Name="Submit" Content="保存预约" MinWidth="112" Foreground="White" Background="#086E60" BorderBrush="#086E60"/>
+  </StackPanel>
+ </StackPanel>
+ </ScrollViewer>
+</Window>
